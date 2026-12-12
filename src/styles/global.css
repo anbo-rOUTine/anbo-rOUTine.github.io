@@ -15,15 +15,26 @@
 }
 
 body {
-  min-height: 100svh;
   margin: 0;
-  display: grid;
-  grid-template-columns: clamp(11rem, 19vw, 16rem) minmax(0, 1fr);
   color: var(--ink);
   background: var(--paper);
 }
 
+.site-layout {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-areas: "sidebar content";
+  grid-template-columns: clamp(11rem, 19vw, 16rem) minmax(0, 1fr);
+}
+
+.site-layout > main {
+  grid-area: content;
+  min-width: 0;
+}
+
 .sidebar {
+  grid-area: sidebar;
   padding: clamp(2.5rem, 10vh, 6rem) clamp(1rem, 2.5vw, 2.5rem) 1.5rem;
   border-inline-end: 1px solid var(--line);
   background: var(--sidebar);
@@ -92,7 +103,8 @@ body {
 }
 
 @media (max-width: 42rem) {
-  body {
+  .site-layout {
+    grid-template-areas: "sidebar" "content";
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
   }
