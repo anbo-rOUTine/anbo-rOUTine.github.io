@@ -1,0 +1,127 @@
+:root {
+  color-scheme: light;
+  font: 100%/1.5 system-ui, -apple-system, sans-serif;
+  --ink: #232a34;
+  --muted: #59574f;
+  --paper: #fcfaf6;
+  --sidebar: #f2eee6;
+  --line: #ded8ca;
+  --selected: #e9e2d4;
+  --accent: #985226;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  grid-template-columns: clamp(11rem, 19vw, 16rem) minmax(0, 1fr);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.sidebar {
+  padding: clamp(2.5rem, 10vh, 6rem) clamp(1rem, 2.5vw, 2.5rem) 1.5rem;
+  border-inline-end: 1px solid var(--line);
+  background: var(--sidebar);
+}
+
+.sidebar ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 0.45rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sidebar a:hover,
+.sidebar a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--selected);
+}
+
+.sidebar a[aria-current="page"] {
+  font-weight: 650;
+}
+
+.sidebar a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.portrait-area {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+  padding: 2rem;
+  background: radial-gradient(ellipse at center, #f5ede0, var(--paper) 70%);
+}
+
+.portrait {
+  display: block;
+  width: min(100%, clamp(13rem, 38vw, 24rem));
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid #bfa995;
+  border-radius: 22%;
+  box-shadow: 0 1.25rem 3.5rem #55412a25;
+}
+
+.section-title {
+  margin: 0;
+  padding: clamp(2.5rem, 10vh, 6rem) clamp(1.5rem, 7vw, 7rem);
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+@media (max-width: 42rem) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+
+  .sidebar {
+    padding: 0.55rem 0.75rem;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--line);
+  }
+
+  .sidebar ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+
+  .sidebar a {
+    padding-inline: clamp(0.5rem, 2vw, 0.8rem);
+  }
+
+  .portrait {
+    width: min(72vw, 19rem);
+  }
+}
+
+@media (max-width: 24rem) {
+  .sidebar a {
+    padding-inline: 0.36rem;
+    font-size: 0.85rem;
+  }
+}

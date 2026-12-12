@@ -1,0 +1,21 @@
+---
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Blog', href: '/blog/' },
+  { label: 'CV', href: '/cv/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav aria-label="Main navigation">
+  <ul>
+    {links.map(({ label, href }) => (
+      <li>
+        <a href={href} aria-current={currentPath === href ? 'page' : undefined}>{label}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

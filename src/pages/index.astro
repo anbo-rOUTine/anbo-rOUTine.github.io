@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import avatar from '../assets/avatar.png';
+---
+
+<BaseLayout title="Home">
+  <div class="portrait-area">
+    <Image
+      class="portrait"
+      src={avatar}
+      alt="Profile portrait"
+      width={768}
+      height={768}
+      format="webp"
+      quality={87}
+      loading="eager"
+    />
+  </div>
+</BaseLayout>
